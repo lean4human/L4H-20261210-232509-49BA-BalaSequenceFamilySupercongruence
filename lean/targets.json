@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232509-49BA-BalaSequenceFamilySupercongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $k$, expand the following quotient as a formal power series at zero and define $u_k$ by\n$$G_k(x)=\\frac{(1+x+\\cdots+x^k)^{k+1}}{(1+x+\\cdots+x^{k-1})^k},\\qquad u_k(n)=[x^n]G_k(x)^n.$$\n\nPeter Bala conjectured that for every integer $k\\ge 2$, every prime $p\\ge 5$, and all positive integers $n$ and $t$,\n\n$$u_k(np^t)\\equiv u_k(np^{t-1})\\pmod{p^{3t}}.$$\n\n**Counterexample.** Take $k=p=5$ and $n=t=1$. The geometric-sum formula gives\n$$G_5(x)^5=\\frac{(1-x^6)^{30}}{(1-x^5)^{25}(1-x)^5}.$$\nThe factor $(1-x^6)^{30}$ contributes only its constant term in degrees at most five. In those degrees, $(1-x^5)^{-25}$ has coefficients given by $1+25x^5$. Hence $u_5(5)=\\binom{9}{4}+25=151$. In the original quotient for $G_5$, the numerator and denominator have linear coefficients $6$ and $5$ and constant coefficients $1$, so $u_5(1)=6-5=1$. The difference is $150$, which has remainder $25$ modulo $125$.",
+          "title": "Bala’s supercongruence conjecture for the sequence family in OEIS A351858",
+          "value": "The original conjecture asks whether the central binomial supercongruence persists across a family defined by formal coefficient extraction. The counterexample in the statement refutes the universal claim at the fifth member of the family."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，将下列分式在零点展开为形式幂级数，并定义数列 $u_k$\n$$G_k(x)=\\frac{(1+x+\\cdots+x^k)^{k+1}}{(1+x+\\cdots+x^{k-1})^k},\\qquad u_k(n)=[x^n]G_k(x)^n.$$\n\nPeter Bala 猜想，对每个整数 $k\\ge 2$、每个素数 $p\\ge 5$ 以及任意正整数 $n,t$，均有\n\n$$u_k(np^t)\\equiv u_k(np^{t-1})\\pmod{p^{3t}}.$$\n\n**反例。** 取 $k=p=5$、$n=t=1$。用等比数列求和公式可得\n$$G_5(x)^5=\\frac{(1-x^6)^{30}}{(1-x^5)^{25}(1-x)^5}.$$\n在次数不超过五的范围内，$(1-x^6)^{30}$ 只贡献常数项，$(1-x^5)^{-25}$ 的系数由 $1+25x^5$ 给出。因此 $u_5(5)=\\binom{9}{4}+25=151$。在 $G_5$ 的原分式中，分子和分母的一次项系数分别为 $6$ 和 $5$，常数项均为 $1$，故 $u_5(1)=6-5=1$。两者之差为 $150$，模 $125$ 的余数为 $25$。",
+          "title": "Bala 对 OEIS A351858 所定义数列族的超同余猜想",
+          "value": "原猜想询问中心二项式系数的超同余能否推广到一个由形式幂级数取系数定义的数列族。题面所列反例在数列族的第五个成员上否证了全称断言。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A351858. COMMENTS, the conjecture immediately after the definition of the sequence family, read together with the preceding paragraph on central binomial supercongruences.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the sequence family conjecture in OEIS A351858. Bala cites R. Meštrović’s survey, equation 39, for the known central binomial supercongruence that motivates the conjecture.",
+        "revision": "848be757ff2ddab04ab957a05839f8597d31070a",
+        "sha256": "416a8bf9673e45888b2dcd7eb031eaf17779e0cec35c1d144daf15b935fd1fca"
+      },
+      "state": "preparing",
+      "target_digest": "acd3e98b18896df774c54b060eb0aac728ece1cbfd5daf268358ab7412f6d280"
+    }
+  }
 }
