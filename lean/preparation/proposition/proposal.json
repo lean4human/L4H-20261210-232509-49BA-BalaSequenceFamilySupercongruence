@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$, expand the following quotient as a formal power series at zero and define $u_k$ by\n$$G_k(x)=\\frac{(1+x+\\cdots+x^k)^{k+1}}{(1+x+\\cdots+x^{k-1})^k},\\qquad u_k(n)=[x^n]G_k(x)^n.$$",
+      "id": "formal_quotient",
+      "lean_fragment": "  let geom : ℕ → PowerSeries ℚ := fun m =>\n    Finset.sum (Finset.range m) (fun i => (PowerSeries.X : PowerSeries ℚ) ^ i)\n  let g : ℕ → PowerSeries ℚ := fun k =>\n    (geom (k + 1)) ^ (k + 1) * ((geom k) ^ k)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters are integers with $k\\ge 2$, $p\\ge 5$ prime, and $n,t\\ge 1$. The denominator of $G_k$ has constant coefficient one, so it is invertible over $\\mathbb{Z}[[x]]$ and the extracted coefficients are integers. The bracket $[x^n]$ extracts the coefficient of degree $n$.",
+      "id": "coefficient_extraction",
+      "lean_fragment": "  let u : ℕ → ℕ → ℚ := fun k m =>\n    PowerSeries.coeff m ((g k) ^ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Peter Bala conjectured that for every integer $k\\ge 2$, every prime $p\\ge 5$, and all positive integers $n$ and $t$,",
+      "id": "prime_power_hypotheses",
+      "lean_fragment": "  ∀ (k p n t : ℕ), 2 ≤ k → Nat.Prime p → 5 ≤ p → 0 < n → 0 < t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$u_k(np^t)\\equiv u_k(np^{t-1})\\pmod{p^{3t}}.$$",
+      "id": "integer_multiple_of_modulus",
+      "lean_fragment": "    ∃ q : ℤ,\n      u k (n * p ^ t) - u k (n * p ^ (t - 1)) = (p : ℚ) ^ (3 * t) * (q : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-848be757ff2ddab04ab957a05839f8597d31070a",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the original universal congruence as an integer multiple condition on exact formal power series coefficients. The manuscript also computes a counterexample at the fifth member for the prime five, with base index one and exponent one.",
+      "credit": "Peter Bala posed the conjecture in the comments to OEIS A351858. The author field dates the sequence entry to February 27, 2022. Bala cites equation 39 of R. Meštrović’s survey for the central binomial case.",
+      "motivation": "The central binomial coefficients satisfy a congruence between consecutive prime power levels. Bala asks whether the same modulus, the prime raised to three times the higher level, works for every member of the coefficient family starting with the second.",
+      "statement": "For each positive integer $k$, expand the following quotient as a formal power series at zero and define $u_k$ by\n$$G_k(x)=\\frac{(1+x+\\cdots+x^k)^{k+1}}{(1+x+\\cdots+x^{k-1})^k},\\qquad u_k(n)=[x^n]G_k(x)^n.$$\n\nPeter Bala conjectured that for every integer $k\\ge 2$, every prime $p\\ge 5$, and all positive integers $n$ and $t$,\n\n$$u_k(np^t)\\equiv u_k(np^{t-1})\\pmod{p^{3t}}.$$\n\n**Counterexample.** Take $k=p=5$ and $n=t=1$. The geometric-sum formula gives\n$$G_5(x)^5=\\frac{(1-x^6)^{30}}{(1-x^5)^{25}(1-x)^5}.$$\nThe factor $(1-x^6)^{30}$ contributes only its constant term in degrees at most five. In those degrees, $(1-x^5)^{-25}$ has coefficients given by $1+25x^5$. Hence $u_5(5)=\\binom{9}{4}+25=151$. In the original quotient for $G_5$, the numerator and denominator have linear coefficients $6$ and $5$ and constant coefficients $1$, so $u_5(1)=6-5=1$. The difference is $150$, which has remainder $25$ modulo $125$.",
+      "title": "Bala’s supercongruence conjecture for the sequence family in OEIS A351858"
+    },
+    "zh": {
+      "contribution": "冻结目标把原全称同余写成两个形式幂级数系数之差为指定模数的整数倍。原稿另给出第五个数列的反例，素数取五，基下标和正指数均取一。",
+      "credit": "Peter Bala 在整数数列在线百科全书 A351858 的评论栏提出这个猜想。作者栏记载的条目日期为二零二二年二月二十七日。Bala 对中心二项式系数的背景结果引用了 R. Meštrović 综述中的第三十九式。",
+      "motivation": "中心二项式系数在相邻的素数幂层级之间满足超同余，模数的底数是该素数，指数是较高层级的三倍。Bala 询问由形式幂级数取系数定义的数列族是否从第二个成员起都满足这条规律。",
+      "statement": "对每个正整数 $k$，将下列分式在零点展开为形式幂级数，并定义数列 $u_k$\n$$G_k(x)=\\frac{(1+x+\\cdots+x^k)^{k+1}}{(1+x+\\cdots+x^{k-1})^k},\\qquad u_k(n)=[x^n]G_k(x)^n.$$\n\nPeter Bala 猜想，对每个整数 $k\\ge 2$、每个素数 $p\\ge 5$ 以及任意正整数 $n,t$，均有\n\n$$u_k(np^t)\\equiv u_k(np^{t-1})\\pmod{p^{3t}}.$$\n\n**反例。** 取 $k=p=5$、$n=t=1$。用等比数列求和公式可得\n$$G_5(x)^5=\\frac{(1-x^6)^{30}}{(1-x^5)^{25}(1-x)^5}.$$\n在次数不超过五的范围内，$(1-x^6)^{30}$ 只贡献常数项，$(1-x^5)^{-25}$ 的系数由 $1+25x^5$ 给出。因此 $u_5(5)=\\binom{9}{4}+25=151$。在 $G_5$ 的原分式中，分子和分母的一次项系数分别为 $6$ 和 $5$，常数项均为 $1$，故 $u_5(1)=6-5=1$。两者之差为 $150$，模 $125$ 的余数为 $25$。",
+      "title": "Bala 对 OEIS A351858 所定义数列族的超同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232509-49BA-BalaSequenceFamilySupercongruence",
+  "review_scope": {
+    "boundary_cases": "The positive level permits level one, at which the preceding power of the prime is one. The family index two, prime five and base index one are included.",
+    "correspondence": {
+      "conclusion": "The difference between the two coefficients at adjacent prime power levels is divisible by the prime raised to three times the higher level.",
+      "correspondence": "The denominator’s constant coefficient one gives an inverse over integer formal power series. Extension to rational coefficients preserves the series and allows the congruence to be written as equality with an integer multiple of the stated modulus.",
+      "definitions": "Expand the quotient of powered finite geometric sums at zero. Multiply the numerator by the denominator’s formal inverse and extract the coefficient whose degree agrees with the power applied to the quotient.",
+      "hypotheses": "The family index is an integer at least two, the prime is at least five, and both the base index and the exponent are positive integers.",
+      "reviewer": "site-review-tdbtUthHjyKZaF_mt4rhXN3RJb2UvRAyyn21DskxhXo",
+      "scope": "The whole universal conjecture in the COMMENTS is encoded. The manuscript supplies a counterexample for the fifth member. The separately posed finite binomial sum identity concerns one member and has its own topic.",
+      "source_statement": "In the COMMENTS of OEIS A351858, Peter Bala conjectures that every member of the defined family from the second onward satisfies the same supercongruences as the central binomial coefficients in the preceding paragraph."
+    },
+    "dependencies": "The target imports Mathlib and uses finite ranges, formal series operations, primality and integer casts. The central binomial result is the historical comparison, and the source definition determines the coefficients directly.",
+    "domains": "The written lower bounds allow the four parameter domains to be natural numbers. The series and coefficients are over the rationals, and the witness for divisibility ranges over all integers.",
+    "nonvacuity": "The fifth family index with prime five, base index one and level one satisfies every premise. The manuscript computes coefficients one hundred fifty-one and one at the required indices.",
+    "preparer": "site-publication-848be757ff2ddab04ab957a05839f8597d31070a",
+    "reviewer": "site-review-tdbtUthHjyKZaF_mt4rhXN3RJb2UvRAyyn21DskxhXo",
+    "source_sha256": "416a8bf9673e45888b2dcd7eb031eaf17779e0cec35c1d144daf15b935fd1fca",
+    "target_digest": "acd3e98b18896df774c54b060eb0aac728ece1cbfd5daf268358ab7412f6d280"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A351858. COMMENTS, the conjecture immediately after the definition of the sequence family, read together with the preceding paragraph on central binomial supercongruences.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the sequence family conjecture in OEIS A351858. Bala cites R. Meštrović’s survey, equation 39, for the known central binomial supercongruence that motivates the conjecture.",
+    "revision": "848be757ff2ddab04ab957a05839f8597d31070a",
+    "sha256": "416a8bf9673e45888b2dcd7eb031eaf17779e0cec35c1d144daf15b935fd1fca"
+  },
+  "source_digest": "416a8bf9673e45888b2dcd7eb031eaf17779e0cec35c1d144daf15b935fd1fca",
+  "sources": {
+    "README.md": {
+      "sha256": "416a8bf9673e45888b2dcd7eb031eaf17779e0cec35c1d144daf15b935fd1fca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let geom : ℕ → PowerSeries ℚ := fun m =>\n    Finset.sum (Finset.range m) (fun i => (PowerSeries.X : PowerSeries ℚ) ^ i)\n  let g : ℕ → PowerSeries ℚ := fun k =>\n    (geom (k + 1)) ^ (k + 1) * ((geom k) ^ k)⁻¹\n  let u : ℕ → ℕ → ℚ := fun k m =>\n    PowerSeries.coeff m ((g k) ^ m)\n  ∀ (k p n t : ℕ), 2 ≤ k → Nat.Prime p → 5 ≤ p → 0 < n → 0 < t →\n    ∃ q : ℤ,\n      u k (n * p ^ t) - u k (n * p ^ (t - 1)) = (p : ℚ) ^ (3 * t) * (q : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "acd3e98b18896df774c54b060eb0aac728ece1cbfd5daf268358ab7412f6d280"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quotient at family index one is the square of one plus the variable. At family index two the geometric sums in the numerator and denominator have degrees two and one.",
+      "clause": "formal_quotient",
+      "conclusion": "Multiplying the powered numerator by the formal inverse of the powered denominator gives Bala’s quotient expanded at zero.",
+      "definitions": "The finite sum of powers stops one below its range parameter. The inputs one above the family index and the family index give top degrees equal to the family index and one less.",
+      "dependencies": "Mathlib supplies the formal power series ring and inverse. Constant coefficient one gives an inverse with integer coefficients before extending scalars to the rationals.",
+      "hypotheses": "At every admissible family index the denominator base contains its degree-zero term, so the powered denominator has constant coefficient one.",
+      "nonvacuity": "The denominator is a unit for every family index in the conjecture, including its first admissible index and the counterexample’s index five.",
+      "quantifiers": "Bala defines the quotient for each positive family index, and the universal conjecture uses every family index at least two.",
+      "scope_and_credit": "The quotient is Bala’s definition in the COMMENTS of OEIS A351858, immediately before the family conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A sequence index of zero yields the constant coefficient of the unit series. Both evaluated indices in the conjecture are positive.",
+      "clause": "coefficient_extraction",
+      "conclusion": "The Lean function returns the rational image of the integer coefficient in Bala’s sequence. Both terms in the congruence use this function.",
+      "definitions": "The bracket in the manuscript extracts the coefficient of the indicated degree. Lean applies its coefficient operator to the quotient raised to that degree.",
+      "dependencies": "Formal coefficient extraction uses finitely many terms in each degree. The integer series maps to the rational series by extending coefficients.",
+      "hypotheses": "The denominator has constant term one, which permits the formal inverse and ensures integer coefficients for all powers used in the sequence.",
+      "nonvacuity": "The unit denominator and the finite coefficient operations give a defined value at each of the two prime power levels for every admissible input.",
+      "quantifiers": "At every natural sequence index the same index specifies the coefficient degree and the power of the quotient.",
+      "scope_and_credit": "The coefficient extraction rule is the one Bala gives with the quotient. The index used for the coefficient is distinct from the family index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime five and level one are included. The preceding level is zero when the level is one. The prime may divide the family index or the base index.",
+      "clause": "prime_power_hypotheses",
+      "conclusion": "Every choice satisfying the premises gives an instance of the same universal congruence between consecutive prime power levels.",
+      "definitions": "The written level variable t takes the role of the variable r in the central binomial congruence immediately preceding Bala’s conjecture.",
+      "dependencies": "Primality is expressed by Nat.Prime. Natural number order and positivity implement all bounds directly in the target.",
+      "hypotheses": "The family index is at least two, the prime is at least five, and the base index and level are positive. Lean includes each restriction.",
+      "nonvacuity": "The family index and prime both equal to five and the base index and level both equal to one satisfy every premise.",
+      "quantifiers": "The target universally binds the family index, prime, base index and level as natural numbers. The bounds make this range equivalent to the written integer range.",
+      "scope_and_credit": "Bala’s family conjecture begins with the second member and refers back to the parameter ranges of the preceding central binomial congruence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level one the lower index is the base index. The modulus is then the cube of the prime, including one hundred twenty-five at the prime five.",
+      "clause": "integer_multiple_of_modulus",
+      "conclusion": "The higher-index coefficient minus the lower-index coefficient must equal the modulus multiplied by an integer. The modulus is the prime raised to three times the level.",
+      "definitions": "The compared indices are the base index multiplied by the prime to the current level and the base index multiplied by the prime to the previous level.",
+      "dependencies": "The unit denominator gives integer sequence values. Casting the modulus and its integer witness to the rationals preserves the integer multiple condition.",
+      "hypotheses": "The level is positive, so natural subtraction agrees with the predecessor in the written exponent. The prime powers give a positive modulus.",
+      "nonvacuity": "The displayed fifth-member instance gives difference one hundred fifty and leaves remainder twenty-five modulo one hundred twenty-five, so this legal input has no integer witness.",
+      "quantifiers": "For each admissible tuple the target requires an integer witness, which may depend on all four inputs.",
+      "scope_and_credit": "The Lean proposition encodes Bala’s asserted direction. The manuscript’s separately labeled counterexample addresses the negation of that universal statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ca0206e68b4fadbb48e49eb1b49b97e87801582149bb31234fa89e57adb63a6b",
+  "repository": "lean4human/L4H-20261210-232509-49BA-BalaSequenceFamilySupercongruence",
+  "reviewer_operation": "site-review-tdbtUthHjyKZaF_mt4rhXN3RJb2UvRAyyn21DskxhXo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The family definition and explicit conjecture in OEIS A351858 are read with the immediately preceding central binomial congruence, which specifies the prime range, positivity, compared indices and modulus. The four clauses exhaust the definition, parameter bounds and universal conclusion. The additional two-parameter speculation and the finite-sum conjecture belong to separate passages. The frozen target asserts Bala’s conjecture and the manuscript gives a separate counterexample to it.",
+  "source_digest": "416a8bf9673e45888b2dcd7eb031eaf17779e0cec35c1d144daf15b935fd1fca",
+  "target_id": "proposition"
+}
