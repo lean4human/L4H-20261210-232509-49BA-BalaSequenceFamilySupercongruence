@@ -24,6 +24,30 @@
           "value": "原猜想询问中心二项式系数的超同余能否推广到一个由形式幂级数取系数定义的数列族。题面所列反例在数列族的第五个成员上否证了全称断言。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive level permits level one, at which the preceding power of the prime is one. The family index two, prime five and base index one are included.",
+        "correspondence": {
+          "conclusion": "The difference between the two coefficients at adjacent prime power levels is divisible by the prime raised to three times the higher level.",
+          "correspondence": "The denominator’s constant coefficient one gives an inverse over integer formal power series. Extension to rational coefficients preserves the series and allows the congruence to be written as equality with an integer multiple of the stated modulus.",
+          "definitions": "Expand the quotient of powered finite geometric sums at zero. Multiply the numerator by the denominator’s formal inverse and extract the coefficient whose degree agrees with the power applied to the quotient.",
+          "hypotheses": "The family index is an integer at least two, the prime is at least five, and both the base index and the exponent are positive integers.",
+          "reviewer": "site-review-tdbtUthHjyKZaF_mt4rhXN3RJb2UvRAyyn21DskxhXo",
+          "scope": "The whole universal conjecture in the COMMENTS is encoded. The manuscript supplies a counterexample for the fifth member. The separately posed finite binomial sum identity concerns one member and has its own topic.",
+          "source_statement": "In the COMMENTS of OEIS A351858, Peter Bala conjectures that every member of the defined family from the second onward satisfies the same supercongruences as the central binomial coefficients in the preceding paragraph."
+        },
+        "dependencies": "The target imports Mathlib and uses finite ranges, formal series operations, primality and integer casts. The central binomial result is the historical comparison, and the source definition determines the coefficients directly.",
+        "domains": "The written lower bounds allow the four parameter domains to be natural numbers. The series and coefficients are over the rationals, and the witness for divisibility ranges over all integers.",
+        "evidence": {
+          "audit_sha256": "b2d5c6fc277dd5b90913ee9a0b5d9c3f397b2143b71ecc0fea46fafa501a55d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ca0206e68b4fadbb48e49eb1b49b97e87801582149bb31234fa89e57adb63a6b"
+        },
+        "nonvacuity": "The fifth family index with prime five, base index one and level one satisfies every premise. The manuscript computes coefficients one hundred fifty-one and one at the required indices.",
+        "preparer": "site-publication-848be757ff2ddab04ab957a05839f8597d31070a",
+        "reviewer": "site-review-tdbtUthHjyKZaF_mt4rhXN3RJb2UvRAyyn21DskxhXo",
+        "source_sha256": "416a8bf9673e45888b2dcd7eb031eaf17779e0cec35c1d144daf15b935fd1fca",
+        "target_digest": "acd3e98b18896df774c54b060eb0aac728ece1cbfd5daf268358ab7412f6d280"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "848be757ff2ddab04ab957a05839f8597d31070a",
         "sha256": "416a8bf9673e45888b2dcd7eb031eaf17779e0cec35c1d144daf15b935fd1fca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "acd3e98b18896df774c54b060eb0aac728ece1cbfd5daf268358ab7412f6d280"
     }
   }
